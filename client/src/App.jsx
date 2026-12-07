@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import './App.css';
 
-const API_URL = 'http://localhost:5000/members';
+const API_URL = `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/members`;
 
 const emptyForm = {
   name: '',
