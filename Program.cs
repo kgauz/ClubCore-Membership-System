@@ -16,10 +16,11 @@ builder.Services.AddDbContext<AppDbContext>(options =>
         var connectionString = new Npgsql.NpgsqlConnectionStringBuilder
         {
             Host = uri.Host,
-            Port = uri.Port,
+            Port = uri.Port > 0 ? uri.Port : 5432,
             Username = Uri.UnescapeDataString(userInfo[0]),
             Password = Uri.UnescapeDataString(userInfo[1]),
-            Database = uri.AbsolutePath.TrimStart('/')
+            Database = uri.AbsolutePath.TrimStart('/'),
+            SslMode = Npgsql.SslMode.Require,
         };
 
         options.UseNpgsql(connectionString.ConnectionString);
