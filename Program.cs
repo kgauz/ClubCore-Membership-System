@@ -53,7 +53,7 @@ var frontendUrl = builder.Configuration["FRONTEND_URL"];
 
 if (!string.IsNullOrWhiteSpace(frontendUrl))
 {
-    allowedOrigins.Add(frontendUrl);
+    allowedOrigins.Add(frontendUrl.TrimEnd('/'));
 }
 
 builder.Services.AddCors(options =>
