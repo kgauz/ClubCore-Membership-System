@@ -1,0 +1,21 @@
+# .NET build files
+bin/
+obj/
+
+# React files
+client/node_modules/
+client/dist/
+
+# Local database
+*.db
+*.db-shm
+*.db-wal
+
+# Environment and sensitive files
+.env
+.env.*
+appsettings.Development.json
+
+# IDE files
+.vscode/
+.idea/
