@@ -640,10 +640,120 @@ select {
   border-radius: 8px;
   font-size: 11px;
   cursor: pointer;
+  
 }
 
 .secondary-button:hover {
   background: #f5f7fb;
+}
+
+/* General secondary text */
+.breadcrumb,
+.topbar p,
+.admin-profile span,
+.panel-heading p,
+.table-footer,
+.email-cell,
+.member-number {
+    color: #596579;
+}
+
+/* Sidebar secondary text */
+.nav-label {
+    color: #b8c4d8;
+}
+
+.side-nav .nav-link {
+    color: #d0d8e6;
+}
+
+/* Statistics cards */
+.stat-top > span {
+    color: #596579;
+}
+
+.stat-card p {
+    color: #596579;
+}
+
+/* Table headings */
+.members-table th {
+    color: #566176;
+}
+
+/* Modal text */
+.modal-heading p {
+    color: #596579;
+}
+
+/* Form labels */
+.member-modal label {
+    color: #263247;
+}
+
+/* Input text */
+.member-modal .form-control,
+.member-modal .form-select {
+    color: #172033;
+}
+
+/* Input placeholders */
+.member-modal .form-control::placeholder {
+    color: #697589;
+    opacity: 1;
+}
+
+/* ================================
+   CANCEL BUTTON
+================================ */
+
+.secondary-button {
+    background: #ffffff;
+    color: #172033;
+    border: 1px solid #aab4c4;
+    font-weight: 600;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.secondary-button:hover {
+    background: #edf1f7;
+    color: #14213d;
+    border-color: #7d899c;
+}
+
+/* Close modal button */
+.close-button {
+    background: #edf0f5;
+    color: #263247;
+}
+
+.close-button:hover {
+    background: #dfe5ef;
+    color: #14213d;
+}
+
+/* Refresh button */
+.refresh-button {
+    color: #263247;
+    border-color: #c5cedb;
+    font-weight: 600;
+}
+
+.refresh-button:hover {
+    background: #edf1f7;
+    color: #14213d;
+}
+
+/* Search input */
+.search-field input {
+    color: #172033;
+}
+
+.search-field input::placeholder {
+    color: #697589;
+    opacity: 1;
 }
 
 /* ================================
