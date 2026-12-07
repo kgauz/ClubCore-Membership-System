@@ -778,6 +778,30 @@ select {
   }
 }
 
+.stat-card {
+    background: #ffffff;
+}
+
+.stat-card h2 {
+    color: #172033 !important;
+    font-size: 29px;
+    font-weight: 800;
+}
+
+.stat-top > span {
+    color: #39465b !important;
+    font-weight: 600;
+}
+
+.stat-card p {
+    color: #596579 !important;
+}
+
+.stats-grid .stat-card {
+    border: 1px solid #dce2ec;
+    box-shadow: 0 3px 12px rgba(28, 43, 74, 0.08);
+}
+
 /* ================================
    TABLETS
 ================================ */
@@ -846,6 +870,7 @@ select {
     min-width: 650px;
   }
 }
+
 
 /* ================================
    MOBILE PHONES
