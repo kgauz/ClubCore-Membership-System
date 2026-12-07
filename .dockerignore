@@ -1,0 +1,11 @@
+.git
+.gitignore
+.vscode/
+bin/
+obj/
+client/node_modules/
+client/dist/
+*.db
+*.db-shm
+*.db-wal
+

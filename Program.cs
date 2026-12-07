@@ -4,8 +4,31 @@ using ClubMembershipAPI.Models;
 using System.ComponentModel.DataAnnotations;
 
 var builder = WebApplication.CreateBuilder(args);
+var databaseUrl = builder.Configuration["DATABASE_URL"];
+
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlite("Data Source=clubmembers.db"));
+{
+    if (!string.IsNullOrEmpty(databaseUrl))
+    {
+        var uri = new Uri(databaseUrl);
+        var userInfo = uri.UserInfo.Split(':', 2);
+
+        var connectionString = new Npgsql.NpgsqlConnectionStringBuilder
+        {
+            Host = uri.Host,
+            Port = uri.Port,
+            Username = Uri.UnescapeDataString(userInfo[0]),
+            Password = Uri.UnescapeDataString(userInfo[1]),
+            Database = uri.AbsolutePath.TrimStart('/')
+        };
+
+        options.UseNpgsql(connectionString.ConnectionString);
+    }
+    else
+    {
+        options.UseSqlite("Data Source=clubmembers.db");
+    }
+});
 
 
 List<string> ValidateMember(Member member)
@@ -18,15 +41,25 @@ List<string> ValidateMember(Member member)
     return results.Select(result => result.ErrorMessage ?? "Invalid input.").ToList();
 }
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+var allowedOrigins = new List<string>
+{
+    "http://localhost:5173"
+};
+
+var frontendUrl = builder.Configuration["FRONTEND_URL"];
+
+if (!string.IsNullOrWhiteSpace(frontendUrl))
+{
+    allowedOrigins.Add(frontendUrl);
+}
 
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("ReactClient", policy =>
     {
-        policy.WithOrigins("http://localhost:5173")
+        policy.WithOrigins(allowedOrigins.ToArray())
               .AllowAnyHeader()
               .AllowAnyMethod();
     });
@@ -48,7 +81,7 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
+// app.UseHttpsRedirection();
 
 //AppDbContext db gives the endpoint access to the database.
 app.MapGet("/members", async (AppDbContext db) =>
@@ -125,4 +158,5 @@ app.MapDelete("/members/{id}", async (int id, AppDbContext db) =>
 });
 
 
-app.Run();
+var port = Environment.GetEnvironmentVariable("PORT") ?? "10000";
+app.Run($"http://0.0.0.0:{port}");
