@@ -595,6 +595,7 @@ select {
   font-size: 20px;
   margin: 8px 0;
   font-weight: 700;
+   color:#000;
 }
 
 .modal-heading p {
