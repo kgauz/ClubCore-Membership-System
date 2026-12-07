@@ -929,6 +929,7 @@ select {
 
   .panel-heading h2 {
     font-size: 20px;
+     color:#000;
   }
 
   .primary-button {
